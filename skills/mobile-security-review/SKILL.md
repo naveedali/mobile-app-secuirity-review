@@ -30,6 +30,8 @@ Omit `--network-config` if the app does not declare one. Choose `source` or `unk
 
 Read [Android review areas](references/android-review.md) for the source and runtime checks relevant to the scope. Search narrowly, trace callers and data handling, and validate context before promoting a pattern match to a finding. Do not print raw secrets or upload application artifacts to external services without authorization. Evidence should use redacted values and minimal excerpts.
 
+For a review across releases, follow the [release comparison guide](references/release-comparison.md). Confirm matching application identities and intended variants, then assess changed declarations in context.
+
 For Kotlin source review, run the [focused logging check](references/kotlin-logging.md) on files in scope. Treat candidates as leads and verify the value and release behavior before assigning impact.
 
 For authorized runtime tests with local captures, follow the [synthetic canary workflow](references/runtime-canary.md). Use fresh test markers and record the flow and capture scope. Treat a match as observed marker presence and assess its impact in context.

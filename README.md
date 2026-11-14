@@ -101,6 +101,16 @@ python3 skills/mobile-security-review/scripts/check_kotlin_logs.py path/to/Sessi
 
 The checker flags direct `android.util.Log` messages that use a sensitive-looking identifier or simple Kotlin string template. Results include file paths and line numbers with no source excerpts. Exit 1 means review candidates were found. Exit 2 means an input was incomplete or invalid. See the [logging check reference](skills/mobile-security-review/references/kotlin-logging.md) for supported forms and review steps.
 
+## Compare Android releases
+
+```sh
+python3 skills/mobile-security-review/scripts/compare_android.py \
+  --before-manifest previous/AndroidManifest.xml \
+  --after-manifest current/AndroidManifest.xml
+```
+
+The JSON report shows before/after declarations for permissions, app flags, components, SDK settings, and supplied network XML. Add `--before-network-config` and `--after-network-config` when the corresponding release declares a network resource. Exit 1 signals changes for review, while exit 2 signals incomplete input. See the [release comparison guide](skills/mobile-security-review/references/release-comparison.md) for coverage and interpretation.
+
 ## What the skill adds
 
 The [review guidance](skills/mobile-security-review/references/android-review.md) covers sensitive logging, storage/backup, IPC, links, authentication, WebView, TLS, cryptography, dependencies, and UI privacy. These are agent-assisted review areas, not features implemented by the XML CLI. Use the [report structure](skills/mobile-security-review/references/report-template.md) to capture performed, incomplete, and unperformed work.
@@ -118,7 +128,7 @@ No runtime dependencies or API keys are required. Fixtures are synthetic and are
 
 ## Roadmap
 
-- Add release-to-release configuration differences and SARIF output.
+- Add SARIF output for code scanning.
 - Add optional local scanner adapters while preserving tool provenance and coverage.
 - Package the validated workflow for plugin distribution.
 
